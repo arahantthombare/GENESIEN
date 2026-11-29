@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08111b">
+<meta name="description" content="GENESIEN — a private, browser-native computational biology workbench.">
+<title>GENESIEN — Bioinformatics Workbench</title>
+<style>
+:root{--bg:#08111b;--panel:#101d2b;--panel2:#0c1723;--line:#233447;--text:#e5edf5;--muted:#8da0b4;--green:#36d6a0;--cyan:#55cce5;--amber:#f5bd59;--red:#ff7777;--blue:#7ca9ff;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}button{cursor:pointer}.mono,code,textarea,.sequence{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:#08111bf2;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px}.brand-logo{display:block;width:190px;height:auto;max-height:52px;object-fit:contain;border-radius:5px;background:#f8f6ee}.brand-name{font-weight:900;letter-spacing:.15em;font-size:17px}.brand-sub{font-size:9px;color:var(--muted);letter-spacing:.19em}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px}.navlinks a:hover,.text-link:hover{color:var(--green)}.btn{border:1px solid var(--line);background:#172638;color:var(--text);border-radius:10px;padding:10px 15px;font-size:13px;font-weight:700;transition:.18s}.btn:hover{border-color:#3e9e83;transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#078b68,#087f85);border-color:transparent;color:white}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{color:#ff9b9b}.hero{padding:76px 0 64px;position:relative;overflow:hidden;background-image:linear-gradient(#8da0b40a 1px,transparent 1px),linear-gradient(90deg,#8da0b40a 1px,transparent 1px);background-size:42px 42px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--green);font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.03;letter-spacing:-.055em;margin:22px 0 18px;max-width:850px}.gradient{background:linear-gradient(100deg,#55e0aa,#55cce5);color:transparent;background-clip:text}.hero p{max-width:720px;color:var(--muted);font-size:17px;line-height:1.8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.proof{display:flex;gap:20px;flex-wrap:wrap;margin-top:27px;color:var(--muted);font-size:12px}.proof span:before{content:"✓";color:var(--green);margin-right:7px}.section{padding:66px 0}.section.alt{background:#0b1622;border-block:1px solid #1a2a3b}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section-head h2{font-size:clamp(25px,4vw,36px);margin:7px 0 5px;letter-spacing:-.03em}.muted{color:var(--muted)}.smalltext{font-size:12px}.panel{background:linear-gradient(145deg,#122131,#0e1926);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.panel-title{font-weight:800;margin:0 0 5px}.field-label{display:block;color:#b4c3d2;font-size:12px;font-weight:700;margin-bottom:8px}.input,select,textarea{width:100%;background:#08121d;color:var(--text);border:1px solid #2a3c50;border-radius:10px;padding:12px 13px;outline:none}.input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #36d6a018}textarea{resize:vertical;min-height:190px;line-height:1.75;font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.input-tools{margin-top:12px}.status{font-size:12px;color:var(--muted);min-height:19px}.notice{padding:12px 14px;border:1px solid #785b2a;background:#3a2a101c;border-radius:10px;color:#e9c47c;font-size:12px;margin-top:14px}.error{color:#ff9c9c;border-color:#733b45;background:#401b241f}.hidden{display:none!important}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:25px 0 18px;padding:6px;background:#08121d;border:1px solid var(--line);border-radius:13px;width:fit-content;max-width:100%}.tab{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:9px;font-size:12px;font-weight:800}.tab[aria-selected=true]{background:#16372f;color:var(--green)}.tool-pane{display:none}.tool-pane.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.stat{padding:17px;border:1px solid var(--line);background:#101e2c;border-radius:14px;min-width:0}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font-size:clamp(22px,3vw,30px);font-weight:850;margin-top:8px;overflow-wrap:anywhere}.stat-foot{font-size:10px;color:var(--green);margin-top:4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #223246;white-space:nowrap}th{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;background:#0b1723;position:sticky;top:0}tbody tr:hover{background:#ffffff06}.badge{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:800}.pass{background:#12372d;color:#62e2b0}.warn{background:#453315;color:#ffd17a}.bad{background:#421f2a;color:#ff9999}.chart{width:100%;height:230px;display:block}.chart-note{font-size:11px;color:var(--muted);margin-top:7px}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.check input{accent-color:var(--green)}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#08121d;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:90px;font-size:12px;line-height:1.8;max-height:420px;overflow:auto}.output.large{min-height:180px}.metric-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.metric-chip{background:#142537;border:1px solid #263c51;border-radius:8px;padding:7px 10px;font-size:11px;color:#c1d1df}.match{color:#08111b;background:#69e0b2;border-radius:3px}.footer{padding:35px 0;border-top:1px solid var(--line);background:#060d15}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.toast{position:fixed;right:20px;bottom:20px;z-index:50;background:#17362f;border:1px solid #348c70;color:#b6f5d9;border-radius:12px;padding:12px 16px;box-shadow:0 12px 40px #0008;font-size:13px;max-width:min(420px,calc(100% - 40px))}.progress{height:5px;background:#1a2b3c;border-radius:99px;overflow:hidden;margin-top:10px}.progress>span{display:block;height:100%;width:0;background:var(--green);transition:width .15s}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.hint{font-size:11px;color:var(--muted);line-height:1.65}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #34475b;border-radius:12px;font-size:13px}.result-title{font-weight:800;margin:0 0 12px}.sequence{overflow-wrap:anywhere;word-break:break-word;color:#8fe4d0}.footer a{color:var(--muted)}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:800px){.navlinks{display:none}.cards{grid-template-columns:repeat(2,1fr)}.grid2,.split{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr 1fr}.section{padding:50px 0}.hero{padding:58px 0 45px}.panel{padding:16px}}
+@media(max-width:480px){.wrap{width:min(100% - 24px,1180px)}.nav{height:62px}.brand-name{font-size:15px}.hero p{font-size:15px}.cards{gap:8px}.stat{padding:13px}.tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 7px}.control-grid,.grid3{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#" aria-label="GENESIEN home"><img class="brand-logo" src="genesien-logo.jpg" alt="GENESIEN logo"></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#workbench">Workbench</a><a href="#mission">Mission</a><a href="#community">Community</a><a href="#involved">Get involved</a></nav>
+<a class="btn primary" href="#workbench">Launch workbench ↗</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">● Browser-native computational biology</div>
+<h1>Biology.<br><span class="gradient">Decoded.</span></h1>
+<p>A lightweight sequence workbench for exploring nucleotide data. Parse FASTA, inspect sequence quality, transform sequences, translate reading frames and search motifs — directly in your browser.</p>
+<div class="hero-actions"><a class="btn primary" href="#workbench">Open the workbench →</a><a class="btn" href="#mission">Discover GENESIEN</a></div>
+<div class="proof"><span>Local sequence processing</span><span>No account or API key</span><span>Free to use</span><span>Static-hosting friendly</span></div>
+</div></section>
+
+<section id="workbench" class="section alt"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">01 / TOOLKIT</div><h2>Sequence workbench</h2><p class="muted smalltext">Load a dataset once, then use it across the available tools.</p></div><div class="badge pass">LOCAL PROCESSING</div></div>
+<div class="panel">
+<div class="between"><div><h3 class="panel-title">Input sequences</h3><div class="muted smalltext">Paste raw nucleotide sequence or multi-entry FASTA, or upload a file.</div></div><div class="row"><button class="btn small" id="sampleBtn">Load sample ▾</button><select id="sampleSelect" class="input" style="width:auto;padding:8px 10px"><option value="batch">Mixed batch</option><option value="bacterial">GC-rich bacterial-like</option><option value="at">AT-rich example</option><option value="ambiguous">Ambiguous / N-heavy</option><option value="viral">Short viral-like example</option></select></div></div>
+<textarea id="sequenceInput" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder=">sequence_01 description&#10;ATGCGTACGTAGCTAGCTAG&#10;>sequence_02&#10;TTGCAACCGGTT..."></textarea>
+<div class="between input-tools"><div class="row"><label class="btn small" for="fileInput">↑ Upload FASTA / TXT</label><input id="fileInput" type="file" accept=".fasta,.fa,.fna,.fas,.txt,text/plain" hidden><button class="btn small" id="clearBtn">Clear</button></div><span class="muted smalltext"><span id="charCount">0</span> characters</span></div>
+<div class="row" style="margin-top:15px"><button class="btn primary" id="analyzeBtn">Analyse sequences →</button><span id="parseStatus" class="status" role="status" aria-live="polite"></span></div>
+<div class="progress hidden" id="progress"><span id="progressBar"></span></div>
+<div id="inputMessage" class="notice hidden" role="alert"></div>
+<p class="hint" style="margin:13px 0 0">Privacy: sequence content is processed in this browser tab and is not sent to GENESIEN servers. The page may load its hosting assets separately; this build uses no external libraries or API calls.</p>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Bioinformatics tools">
+<button class="tab" role="tab" id="tab-qc" aria-selected="true" data-tab="qc">01 · Sequence QC</button>
+<button class="tab" role="tab" id="tab-transform" aria-selected="false" data-tab="transform">02 · Transformer</button>
+<button class="tab" role="tab" id="tab-translate" aria-selected="false" data-tab="translate">03 · Translation</button>
+<button class="tab" role="tab" id="tab-motif" aria-selected="false" data-tab="motif">04 · Motif search</button>
+</div>
+
+<div id="pane-qc" class="tool-pane active" role="tabpanel" aria-labelledby="tab-qc">
+<div id="qcEmpty" class="empty">Load or paste sequences, then select <strong>Analyse sequences</strong> to generate a quality report.</div>
+<div id="qcResults" class="hidden">
+<div class="between" style="margin:20px 0 12px"><div><h3 class="panel-title">Analysis output</h3><div id="analysisTime" class="muted smalltext"></div></div><div class="row"><button class="btn small" id="exportCsv">↓ Export CSV</button><button class="btn small" id="exportJson">↓ Export JSON</button></div></div>
+<div class="cards">
+<div class="stat"><div class="stat-label">TOTAL SEQUENCES</div><div class="stat-value" id="totalSeq">—</div><div class="stat-foot">Parsed entries</div></div>
+<div class="stat"><div class="stat-label">TOTAL BASES</div><div class="stat-value" id="totalBp">—</div><div class="stat-foot">Combined sequence length</div></div>
+<div class="stat"><div class="stat-label">WEIGHTED GC CONTENT</div><div class="stat-value" id="avgGc">—</div><div class="stat-foot">Canonical A/T/G/C bases only</div></div>
+<div class="stat"><div class="stat-label">FLAGGED SEQUENCES</div><div class="stat-value" id="flagged">—</div><div class="stat-foot">Heuristic QC warnings</div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3 class="panel-title">Sequence length overview</h3><canvas id="lengthChart" class="chart" aria-label="Sequence length chart"></canvas><div class="chart-note">Length per sequence, in base pairs. First 100 entries shown.</div></div>
+<div class="panel"><h3 class="panel-title">GC distribution</h3><canvas id="gcChart" class="chart" aria-label="GC percentage distribution chart"></canvas><div class="chart-note">GC percentages are calculated over unambiguous A/T/G/C bases.</div></div>
+</div>
+<div class="panel" style="margin-top:15px">
+<div class="between"><div><h3 class="panel-title">QC thresholds</h3><p class="muted smalltext">Adjust heuristic flags for this report.</p></div><button class="btn small" id="applyThresholds">Apply thresholds</button></div>
+<div class="control-grid">
+<div><label class="field-label" for="minGc">Minimum GC (%)</label><input class="input" id="minGc" type="number" min="0" max="100" step="1" value="40"></div>
+<div><label class="field-label" for="maxGc">Maximum GC (%)</label><input class="input" id="maxGc" type="number" min="0" max="100" step="1" value="60"></div>
+<div><label class="field-label" for="maxAmb">Maximum ambiguous bases (%)</label><input class="input" id="maxAmb" type="number" min="0" max="100" step="1" value="2"></div>
+</div>
+<div class="hint">These configurable thresholds are screening heuristics, not universal biological quality standards. They do not replace FASTQ/Phred read-quality analysis, contamination screening, assembly assessment or expert interpretation.</div>
+</div>
+<div class="panel" style="margin-top:15px">
+<div class="between"><div><h3 class="panel-title">Per-sequence metrics</h3><p class="muted smalltext">Search, filter and sort the parsed entries.</p></div><label class="check"><input type="checkbox" id="flaggedOnly"> Flagged only</label></div>
+<div class="control-grid">
+<div><label class="field-label" for="tableSearch">Search ID / description</label><input class="input" id="tableSearch" placeholder="Search sequences…"></div>
+<div><label class="field-label" for="sortBy">Sort by</label><select id="sortBy"><option value="input">Input order</option><option value="length-desc">Length: high to low</option><option value="length-asc">Length: low to high</option><option value="gc-desc">GC: high to low</option><option value="gc-asc">GC: low to high</option><option value="flagged">Flagged first</option></select></div>
+<div><label class="field-label">Visible entries</label><div class="input" id="visibleCount" style="color:var(--muted)">0 sequences</div></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Sequence ID</th><th>Description</th><th>Length</th><th>A</th><th>T</th><th>G</th><th>C</th><th>N</th><th>Other IUPAC</th><th>GC %</th><th>AT / GC</th><th>Ambiguous %</th><th>QC</th></tr></thead><tbody id="summaryTable"></tbody></table></div>
+<div id="parserWarnings" class="notice hidden"></div>
+</div>
+</div>
+</div>
+
+<div id="pane-transform" class="tool-pane" role="tabpanel" aria-labelledby="tab-transform">
+<div class="panel">
+<h3 class="panel-title">Sequence transformer & cleaner</h3><p class="muted smalltext">Transform one selected record or all parsed records. IUPAC ambiguity complements are supported.</p>
+<div class="control-grid">
+<div><label class="field-label" for="transformSelect">Sequence</label><select class="input" id="transformSelect"><option value="0">First sequence</option></select></div>
+<div><label class="field-label" for="transformMode">Operation</label><select id="transformMode" class="input"><option value="rc">Reverse complement</option><option value="comp">Complement</option><option value="rev">Reverse</option><option value="clean">Clean sequence</option></select></div>
+<div><label class="field-label" for="transformScope">Apply to</label><select id="transformScope" class="input"><option value="one">Selected sequence</option><option value="all">All sequences (FASTA)</option></select></div>
+</div>
+<div class="row" style="margin:12px 0"><label class="check"><input type="checkbox" id="stripGaps" checked> Strip gaps (- / .)</label><label class="check"><input type="checkbox" id="upperCase" checked> Uppercase output</label><label class="check"><input type="checkbox" id="toRna"> Convert DNA to RNA (T → U)</label><label class="check"><input type="checkbox" id="toDna"> Convert RNA to DNA (U → T)</label></div>
+<button class="btn primary" id="runTransform">Transform sequence →</button>
+<div style="margin-top:16px"><div class="between"><strong class="smalltext">Output</strong><button class="btn small" id="copyTransform">Copy output</button></div><pre id="transformOutput" class="output large sequence">Transformed sequence will appear here.</pre></div>
+<div class="hint">Ambiguous IUPAC symbols are preserved and complemented according to the nucleotide ambiguity code. Invalid symbols are reported rather than silently replaced.</div>
+</div>
+</div>
+
+<div id="pane-translate" class="tool-pane" role="tabpanel" aria-labelledby="tab-translate">
+<div class="panel">
+<h3 class="panel-title">Codon & translation inspector</h3><p class="muted smalltext">Translate the standard genetic code. Ambiguous codons are shown as X; incomplete trailing codons are omitted.</p>
+<div class="control-grid">
+<div><label class="field-label" for="translateSelect">Sequence</label><select id="translateSelect" class="input"><option value="0">First sequence</option></select></div>
+<div><label class="field-label" for="frameSelect">Reading frame</label><select id="frameSelect" class="input"><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="-1">−1 (reverse complement)</option><option value="-2">−2 (reverse complement)</option><option value="-3">−3 (reverse complement)</option></select></div>
+<div><label class="field-label" for="translationType">Input alphabet</label><select id="translationType" class="input"><option value="auto">Auto (DNA/RNA)</option><option value="dna">DNA</option><option value="rna">RNA</option></select></div>
+</div>
+<div class="row"><button class="btn primary" id="runTranslation">Translate →</button><button class="btn small" id="copyProtein">Copy protein</button><button class="btn small" id="copyCodons">Copy codons</button></div>
+<div id="translationMeta" class="metric-list"></div>
+<div style="margin-top:16px"><strong class="smalltext">Protein sequence</strong><pre id="proteinOutput" class="output sequence">Translation will appear here.</pre></div>
+<div style="margin-top:13px"><strong class="smalltext">Codon view</strong><pre id="codonOutput" class="output sequence">Codons will appear here.</pre></div>
+<div id="aaSummary" class="metric-list"></div>
+<p class="hint" style="margin-top:12px">Start codons are marked as ATG (AUG in RNA) and stop codons as TAA, TAG, TGA (UAA, UAG, UGA). This is a standard-code educational translation; organism-specific genetic codes and transcript annotation are not inferred.</p>
+</div>
+</div>
+
+<div id="pane-motif" class="tool-pane" role="tabpanel" aria-labelledby="tab-motif">
+<div class="panel">
+<h3 class="panel-title">Motif & restriction-site search</h3><p class="muted smalltext">Search a nucleotide motif across the loaded records. IUPAC-aware matching treats ambiguity symbols as sets of possible bases.</p>
+<div class="control-grid">
+<div><label class="field-label" for="motifInput">Motif / recognition sequence</label><input class="input mono" id="motifInput" placeholder="e.g. GAATTC or RY"></div>
+<div><label class="field-label" for="motifMode">Matching mode</label><select id="motifMode" class="input"><option value="iupac">IUPAC-aware</option><option value="exact">Exact literal match</option></select></div>
+<div><label class="field-label" for="motifScope">Search</label><select id="motifScope" class="input"><option value="all">All sequences</option><option value="one">Selected sequence</option></select></div>
+</div>
+<div class="row" style="margin:12px 0"><label class="check"><input type="checkbox" id="motifReverse" checked> Also search reverse complement</label><label class="check"><input type="checkbox" id="overlapMatches" checked> Include overlapping matches</label></div>
+<div class="row"><button class="btn primary" id="runMotif">Find motif →</button><button class="btn small" id="copyMotif">Copy results</button></div>
+<div id="motifSummary" class="metric-list"></div>
+<div id="motifResults" style="margin-top:16px"><div class="empty">Enter a motif and run a search to see match positions.</div></div>
+<p class="hint" style="margin-top:12px">Coordinates are 1-based and refer to the displayed input sequence orientation. Reverse-complement matches are reported as a separate strand orientation. Matches are overlapping by default.</p>
+</div>
+</div>
+</section>
+
+<section id="mission" class="section"><div class="wrap grid2" style="align-items:center">
+<div><div class="eyebrow">03 / OUR MISSION</div><h2 style="font-size:clamp(30px,4vw,45px);line-height:1.12;letter-spacing:-.04em">Making computational biology <span class="gradient">accessible.</span></h2>
+<p class="muted" style="line-height:1.9">GENESIEN is an open computational biology initiative focused on lightweight, practical scientific utilities. The aim is to make common sequence workflows easier to access without requiring complex installations or expensive infrastructure.</p>
+<p class="muted" style="line-height:1.9">The workbench is designed for learning, preliminary exploration and repeatable small tasks. Scientific results should always be interpreted in the context of the underlying experiment and validated tools.</p><a class="text-link" href="#workbench" style="color:var(--green);font-weight:800">Explore the workbench →</a></div>
+<div class="grid2"><div class="panel"><div style="font-size:28px">🧬</div><h3>Scientific</h3><p class="muted smalltext">Built around common nucleotide sequence workflows.</p></div><div class="panel" style="margin-top:22px"><div style="font-size:28px">🌐</div><h3>Accessible</h3><p class="muted smalltext">Open in a modern browser, with no installation.</p></div><div class="panel"><div style="font-size:28px">🔒</div><h3>Private by design</h3><p class="muted smalltext">Sequence processing stays on the user's device.</p></div><div class="panel" style="margin-top:22px"><div style="font-size:28px">⚡</div><h3>Lightweight</h3><p class="muted smalltext">No framework, backend or API dependency.</p></div></div>
+</div></section>
+
+<section id="community" class="section alt"><div class="wrap"><div class="eyebrow">04 / COMMUNITY</div><div class="grid2" style="align-items:center;margin-top:12px"><div><h2 style="font-size:clamp(29px,4vw,42px);line-height:1.1">Science should be <span class="gradient">open.</span></h2><p class="muted" style="line-height:1.9">GENESIEN aims to grow into a collection of open-source computational biology tools. Students, researchers, educators and developers can help improve documentation, test workflows and propose new utilities.</p><a class="btn" href="https://github.com/arahantthombare/GENESIEN" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a></div><div class="panel mono smalltext"><div class="muted">// GENESIEN workbench</div><div style="margin-top:10px"><span style="color:var(--green)">GENESIEN</span> {</div><div style="padding-left:18px;color:var(--cyan)">sequence_qc: <span style="color:var(--green)">active</span>,</div><div style="padding-left:18px;color:var(--cyan)">transformer: <span style="color:var(--green)">active</span>,</div><div style="padding-left:18px;color:var(--cyan)">translation: <span style="color:var(--green)">active</span>,</div><div style="padding-left:18px;color:var(--cyan)">motif_search: <span style="color:var(--green)">active</span></div><div>}</div><div style="color:var(--green);margin-top:14px">● Local execution enabled</div></div></div></div></section>
+
+<section id="involved" class="section"><div class="wrap" style="max-width:850px"><div class="eyebrow">05 / GET INVOLVED</div><h2 style="font-size:clamp(30px,4vw,45px);letter-spacing:-.04em">Help build the future of <span class="gradient">bioinformatics.</span></h2><p class="muted">Report a bug, suggest a feature or share an idea for a new computational biology utility.</p>
+<div class="panel" style="margin-top:22px"><div class="control-grid"><div><label class="field-label" for="reportType">Report type</label><select id="reportType" class="input"><option>Feature request</option><option>Bug report</option><option>Documentation</option><option>Research collaboration</option><option>General feedback</option></select></div><div><label class="field-label" for="reportTitle">Short title</label><input id="reportTitle" class="input" maxlength="120" placeholder="A concise summary"></div><div><label class="field-label" for="reportEmail">Contact email (optional)</label><input id="reportEmail" class="input" type="email" maxlength="150" placeholder="you@example.com"></div></div>
+<label class="field-label" for="reportBody">Details</label><textarea id="reportBody" style="min-height:125px" maxlength="4000" placeholder="What happened, what did you expect, or what would you like GENESIEN to do?"></textarea>
+<div class="row" style="margin-top:14px"><button class="btn primary" id="copyReport">Copy formatted report</button><button class="btn" id="emailReport">Prepare email ↗</button></div><p class="hint" style="margin-top:12px">Copy creates a GitHub-Issue-ready text block. Prepare email opens your email application; nothing is submitted automatically.</p></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><div><img class="brand-logo" src="genesien-logo.jpg" alt="GENESIEN logo" style="width:190px;max-height:48px"><p class="muted smalltext">Making computational biology accessible.</p></div><div class="muted smalltext">© <span id="year"></span> GENESIEN · Built for science, designed for accessibility.</div></div></footer>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+(() => {
+const $ = id => document.getElementById(id);
+const IUPAC = {A:"A",C:"C",G:"G",T:"T",U:"U",R:"AG",Y:"CT",S:"GC",W:"AT",K:"GT",M:"AC",B:"CGT",D:"AGT",H:"ACT",V:"ACG",N:"ACGT"};
+const COMP = {A:"T",T:"A",U:"A",G:"C",C:"G",R:"Y",Y:"R",S:"S",W:"W",K:"M",M:"K",B:"V",V:"B",D:"H",H:"D",N:"N"};
+const CODE = {
+TTT:"F",TTC:"F",TTA:"L",TTG:"L",TCT:"S",TCC:"S",TCA:"S",TCG:"S",TAT:"Y",TAC:"Y",TAA:"*",TAG:"*",TGT:"C",TGC:"C",TGA:"*",TGG:"W",
+CTT:"L",CTC:"L",CTA:"L",CTG:"L",CCT:"P",CCC:"P",CCA:"P",CCG:"P",CAT:"H",CAC:"H",CAA:"Q",CAG:"Q",CGT:"R",CGC:"R",CGA:"R",CGG:"R",
+ATT:"I",ATC:"I",ATA:"I",ATG:"M",ACT:"T",ACC:"T",ACA:"T",ACG:"T",AAT:"N",AAC:"N",AAA:"K",AAG:"K",AGT:"S",AGC:"S",AGA:"R",AGG:"R",
+GTT:"V",GTC:"V",GTA:"V",GTG:"V",GCT:"A",GCC:"A",GCA:"A",GCG:"A",GAT:"D",GAC:"D",GAA:"E",GAG:"E",GGT:"G",GGC:"G",GGA:"G",GGG:"G"
+};
+let records=[], results=[], lastTransform="", lastProtein="", lastCodons="", lastMotifText="";
+let toastTimer;
+$("year").textContent = new Date().getFullYear();
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),2800)}
+function setStatus(msg){$("parseStatus").textContent=msg}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(n){return Number(n||0).toLocaleString("en-US")}
+function pct(n){return Number.isFinite(n)?n.toFixed(2)+"%":"—"}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function copy(text){if(!text){toast("There is nothing to copy yet.");return}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("copy failed")}toast("Copied to clipboard.")}catch(e){toast("Clipboard unavailable. Select and copy the output manually.")}}
+function showMessage(msg,isError=false){const el=$("inputMessage");el.textContent=msg;el.classList.remove("hidden","error");if(isError)el.classList.add("error")}
+function hideMessage(){$("inputMessage").classList.add("hidden")}
+function parseInput(text){
+ const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/), out=[], warnings=[], seen=new Map();let header=null,parts=[],lineNo=0;
+ const save=()=>{if(header!==null||parts.length){const raw=parts.join("").toUpperCase();const h=header===null?"Raw_Sequence_"+String(out.length+1).padStart(2,"0"):header;const firstSpace=h.search(/\s/);const id=firstSpace<0?h:h.slice(0,firstSpace);const description=firstSpace<0?"":h.slice(firstSpace).trim();out.push({id:id||"Unnamed_"+(out.length+1),description,header:h,sequence:raw,inputIndex:out.length});if(!raw)warnings.push(`Entry "${h||"unnamed"}" has an empty sequence.`);if(seen.has(id))warnings.push(`Duplicate sequence ID "${id}" (entries ${seen.get(id)+1} and ${out.length}).`);else seen.set(id,out.length-1)}header=null;parts=[]};
+ for(let i=0;i<lines.length;i++){lineNo++;const line=lines[i].trim();if(!line||line.startsWith(";")||line.startsWith("#"))continue;if(line.startsWith(">")){save();header=line.slice(1).trim();if(!header){header="Unnamed_Sequence_"+(out.length+1);warnings.push(`FASTA header on line ${lineNo} is empty; an ID was assigned.`)}continue}
+  // Remove whitespace and common visual numbering; retain punctuation so invalid symbols can be reported.
+  const cleaned=line.replace(/[\s\d]/g,"").toUpperCase();if(cleaned){if(header===null&&out.length===0&&parts.length===0)header=null;parts.push(cleaned)}
+ }
+ save();
+ if(out.length===1&&out[0].header==="Raw_Sequence_01")warnings.push("Raw sequence input detected; a FASTA header was assigned.");
+ out.forEach(r=>{const invalid=[...new Set(r.sequence.match(/[^ACGTURYKMSWBDHVN\-\.]/g)||[])];if(invalid.length)warnings.push(`${r.id}: invalid symbol(s) ${invalid.join(" ")}. These are excluded from nucleotide metrics.`);if(r.sequence.includes("U"))warnings.push(`${r.id}: RNA base U detected. GC metrics use canonical A/C/G/T only.`);if(/[-.]/.test(r.sequence))warnings.push(`${r.id}: gap or dot characters detected.`)});
+ return {records:out,warnings};
+}
+function analyse(r,thresholds={min:40,max:60,amb:2}){
+ const s=r.sequence, counts={A:0,T:0,G:0,C:0,N:0,otherAmbiguous:0,invalid:0,gaps:0};
+ for(const b of s){if(b in counts&&["A","T","G","C","N"].includes(b))counts[b]++;else if("RYKMSWBDHVU".includes(b))counts.otherAmbiguous++;else if(b==="-"||b===".")counts.gaps++;else counts.invalid++}
+ const canonical=counts.A+counts.T+counts.G+counts.C,amb=counts.N+counts.otherAmbiguous+counts.invalid+counts.gaps;
+ const gc=canonical?(counts.G+counts.C)/canonical*100:null, at=counts.A+counts.T, gcCount=counts.G+counts.C;
+ const ambPct=s.length?amb/s.length*100:0,warnings=[];
+ if(!s.length)warnings.push("Empty sequence");
+ if(gc===null&&s.length)warnings.push("No canonical A/T/G/C bases for GC calculation");
+ else if(gc!==null&&(gc<thresholds.min||gc>thresholds.max))warnings.push(`GC outside ${thresholds.min}–${thresholds.max}%`);
+ if(ambPct>thresholds.amb)warnings.push(`Ambiguous / invalid bases exceed ${thresholds.amb}%`);
+ if(counts.otherAmbiguous)warnings.push("IUPAC ambiguity codes present");
+ if(counts.invalid)warnings.push("Invalid symbols present");
+ if(counts.gaps)warnings.push("Gaps or dots present");
+ if(s.includes("U"))warnings.push("RNA U detected");
+ return {...r,length:s.length,counts,canonical,amb,ambPct,gc,atGc:gcCount?at/gcCount:null,warnings,quality:warnings.length?"WARNING":"PASS"};
+}
+function thresholds(){return {min:Number($("minGc").value),max:Number($("maxGc").value),amb:Number($("maxAmb").value)}}
+function renderAll(){
+ const t=thresholds();results=records.map(r=>analyse(r,t));const total=results.reduce((a,r)=>a+r.length,0),canonical=results.reduce((a,r)=>a+r.canonical,0),gc=results.reduce((a,r)=>a+r.counts.G+r.counts.C,0),flag=results.filter(r=>r.quality==="WARNING").length;
+ $("totalSeq").textContent=fmt(results.length);$("totalBp").textContent=fmt(total);$("avgGc").textContent=canonical?pct(gc/canonical*100):"—";$("flagged").textContent=fmt(flag);
+ const lens=results.map(r=>r.length).filter(n=>n>0).sort((a,b)=>a-b),sum=lens.reduce((a,b)=>a+b,0),median=lens.length?(lens.length%2?lens[(lens.length-1)/2]:(lens[lens.length/2-1]+lens[lens.length/2])/2):0;let cum=0,n50=0;for(const n of [...lens].reverse()){cum+=n;if(cum>=sum/2){n50=n;break}}
+ $("analysisTime").textContent=`Completed ${new Date().toLocaleString()} · Median length ${fmt(median)} bp · N50 ${fmt(n50)} bp`;
+ renderTable();drawLength();drawGc();updateSelectors();
+ const warn=window._parserWarnings||[];const unique=[...new Set(warn.concat(results.flatMap(r=>r.warnings.map(w=>r.id+": "+w))))];
+ const w=$("parserWarnings");if(unique.length){w.textContent="Input / QC notes: "+unique.slice(0,40).join(" · ")+(unique.length>40?` · and ${unique.length-40} more`:"");w.classList.remove("hidden")}else w.classList.add("hidden");
+ $("qcEmpty").classList.add("hidden");$("qcResults").classList.remove("hidden");
+}
+function renderTable(){
+ const query=$("tableSearch").value.trim().toLowerCase(),only=$("flaggedOnly").checked,sort=$("sortBy").value;let arr=results.filter(r=>(!only||r.quality==="WARNING")&&(!query||(r.id+" "+r.description+" "+r.header).toLowerCase().includes(query)));
+ if(sort==="length-desc")arr.sort((a,b)=>b.length-a.length);if(sort==="length-asc")arr.sort((a,b)=>a.length-b.length);if(sort==="gc-desc")arr.sort((a,b)=>(b.gc??-1)-(a.gc??-1));if(sort==="gc-asc")arr.sort((a,b)=>(a.gc??101)-(b.gc??101));if(sort==="flagged")arr.sort((a,b)=>(b.quality==="WARNING")-(a.quality==="WARNING"));
+ $("visibleCount").textContent=`${arr.length} of ${results.length} sequences`;
+ $("summaryTable").innerHTML=arr.map(r=>`<tr><td class="mono">${esc(r.id)}</td><td>${esc(r.description||"—")}</td><td>${fmt(r.length)}</td><td>${fmt(r.counts.A)}</td><td>${fmt(r.counts.T)}</td><td>${fmt(r.counts.G)}</td><td>${fmt(r.counts.C)}</td><td>${fmt(r.counts.N)}</td><td>${fmt(r.counts.otherAmbiguous)}</td><td>${r.gc===null?"—":pct(r.gc)}</td><td>${r.atGc===null?"—":r.atGc.toFixed(3)}</td><td>${pct(r.ambPct)}</td><td><span class="badge ${r.quality==="PASS"?"pass":"warn"}">${r.quality}</span></td></tr>`).join("")||`<tr><td colspan="13" class="muted">No sequences match the current filter.</td></tr>`;
+}
+function canvasSetup(canvas){const dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth||500,h=canvas.clientHeight||230;canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext("2d");c.scale(dpr,dpr);return {c,w,h}}
+function drawLength(){const {c,w,h}=canvasSetup($("lengthChart"));c.clearRect(0,0,w,h);const vals=results.slice(0,100).map(r=>r.length),max=Math.max(1,...vals),left=34,bottom=24,top=12,usable=h-top-bottom; c.strokeStyle="#314458";c.fillStyle="#8da0b4";c.font="10px sans-serif";for(let i=0;i<=4;i++){const y=top+usable*i/4;c.beginPath();c.moveTo(left,y);c.lineTo(w-8,y);c.stroke();c.fillText(Math.round(max*(1-i/4)).toString(),2,y+3)}if(!vals.length)return;const bw=Math.max(2,(w-left-10)/vals.length-3);vals.forEach((v,i)=>{const bh=v/max*usable,x=left+i*((w-left-10)/vals.length);c.fillStyle="#36d6a0";c.fillRect(x,top+usable-bh,bw,bh)})}
+function drawGc(){const {c,w,h}=canvasSetup($("gcChart"));c.clearRect(0,0,w,h);const valid=results.map(r=>r.gc).filter(v=>v!==null),bins=Array(10).fill(0);valid.forEach(v=>bins[Math.min(9,Math.floor(v/10))]++);const max=Math.max(1,...bins),left=30,top=12,bottom=28,usable=h-top-bottom;c.strokeStyle="#314458";c.fillStyle="#8da0b4";c.font="10px sans-serif";for(let i=0;i<=4;i++){const y=top+usable*i/4;c.beginPath();c.moveTo(left,y);c.lineTo(w-8,y);c.stroke();c.fillText(Math.round(max*(1-i/4)).toString(),5,y+3)}const bw=(w-left-10)/10;bins.forEach((v,i)=>{const bh=v/max*usable;c.fillStyle="#55cce5";c.fillRect(left+i*bw+3,top+usable-bh,bw-6,bh);c.fillStyle="#8da0b4";c.fillText(`${i*10}`,left+i*bw+2,h-9)})}
+function updateSelectors(){["transformSelect","translateSelect"].forEach(id=>{const el=$(id),old=el.value;el.innerHTML=records.map((r,i)=>`<option value="${i}">${esc(r.id)}</option>`).join("")||'<option value="0">No sequence loaded</option>';if(records[Number(old)])el.value=old});}
+function runAnalysis(){
+ hideMessage();const input=$("sequenceInput").value;if(!input.trim()){showMessage("Please paste a sequence or upload a FASTA/TXT file.",true);return}
+ $("analyzeBtn").disabled=true;$("analyzeBtn").textContent="Processing…";$("progress").classList.remove("hidden");$("progressBar").style.width="20%";setStatus("Parsing input locally…");
+ setTimeout(()=>{try{const parsed=parseInput(input);if(!parsed.records.length)throw Error("No sequence entries were found. Check the input format.");records=parsed.records;window._parserWarnings=parsed.warnings;$("progressBar").style.width="75%";renderAll();$("progressBar").style.width="100%";setStatus(`${records.length} sequence(s) parsed.`);showMessage(`${records.length} sequence(s) loaded. ${parsed.warnings.length} input note(s) detected. Review the report below.`,false);$("qcResults").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){showMessage(e.message,true);setStatus("Unable to analyse input.")}finally{$("analyzeBtn").disabled=false;$("analyzeBtn").textContent="Analyse sequences →";setTimeout(()=>$("progress").classList.add("hidden"),500)}},30);
+}
+$("analyzeBtn").addEventListener("click",runAnalysis);
+$("sequenceInput").addEventListener("input",()=>$("charCount").textContent=fmt($("sequenceInput").value.length));
+$("fileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.size>100*1024*1024){showMessage("This file is larger than 100 MB. Try a smaller file or split the dataset.",true);e.target.value="";return}try{$("sequenceInput").value=await f.text();$("charCount").textContent=fmt($("sequenceInput").value.length);toast(`Loaded ${f.name}`)}catch(err){showMessage("The selected file could not be read.",true)}e.target.value=""});
+const samples={
+batch:">bacterial_gc_rich Example high-GC sequence\nATGCGCGCGATCGCGCGATCGCGATATATGCGCGCGATCGCGCGATCGCGATCGCGCGATCGCG\n>at_rich Example low-GC sequence\nATATATATATATATATATATATATATATATATATATATATATATATATATATATATATAT\n>ambiguous Example ambiguity-rich sequence\nATGCRYSWKMBDHVNNNNNNNNATGCGTACGTAGCTAG\n>short_sample Example mixed composition\nATGACCATGATTACGGAATTCGCTAG",
+bacterial:">gc_rich_bacterial_like\nATGCGCGCGATCGCGCGATCGCGATATATGCGCGCGATCGCGCGATCGCGATCGCGCGATCGCG",
+at:">at_rich_example\nATATATATATATATATATATATATATATATATATATATATATATATATATATATATATAT",
+ambiguous:">ambiguous_n_heavy\nATGCRYSWKMBDHVNNNNNNNNATGCGTACGTAGCTAG",
+viral:">short_viral_like_example\nATGTTACCGGAATTCGCTAGCTAGGCTAACGTTAG"
+};
+$("sampleBtn").addEventListener("click",()=>{$("sequenceInput").value=samples[$("sampleSelect").value];$("charCount").textContent=fmt($("sequenceInput").value.length);toast("Sample dataset loaded.")});
+$("clearBtn").addEventListener("click",()=>{$("sequenceInput").value="";$("charCount").textContent="0";records=[];results=[];$("qcResults").classList.add("hidden");$("qcEmpty").classList.remove("hidden");hideMessage();setStatus("Input cleared.");updateSelectors();$("summaryTable").innerHTML="";$("transformOutput").textContent="Transformed sequence will appear here.";toast("Input and results cleared.")});
+["tableSearch","sortBy","flaggedOnly"].forEach(id=>$(id).addEventListener(id==="flaggedOnly"?"change":"input",renderTable));
+$("applyThresholds").addEventListener("click",()=>{const t=thresholds();if(![t.min,t.max,t.amb].every(Number.isFinite)||t.min<0||t.max>100||t.amb<0||t.amb>100||t.min>t.max){toast("Enter valid thresholds from 0–100; minimum GC must not exceed maximum.");return}if(records.length)renderAll();toast("QC thresholds updated.")});
+$("exportCsv").addEventListener("click",()=>{if(!results.length)return toast("Analyse sequences first.");const headers=["id","description","length_bp","A","T","G","C","N","other_iupac","invalid","gaps","GC_percent","AT_GC_ratio","ambiguous_percent","quality","warnings"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=results.map(r=>[r.id,r.description,r.length,r.counts.A,r.counts.T,r.counts.G,r.counts.C,r.counts.N,r.counts.otherAmbiguous,r.counts.invalid,r.counts.gaps,r.gc,r.atGc,r.ambPct,r.quality,r.warnings.join("; ")]);download("GENESIEN_QC_"+new Date().toISOString().slice(0,10)+".csv","\uFEFF"+[headers,...rows].map(row=>row.map(q).join(",")).join("\r\n"),"text/csv;charset=utf-8");toast("CSV report exported.")});
+$("exportJson").addEventListener("click",()=>{if(!results.length)return toast("Analyse sequences first.");download("GENESIEN_QC_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({tool:"GENESIEN",generatedAt:new Date().toISOString(),thresholds:thresholds(),sequences:results},null,2),"application/json");toast("JSON report exported.")});
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));document.querySelectorAll(".tool-pane").forEach(p=>p.classList.toggle("active",p.id==="pane-"+btn.dataset.tab))}));
+function selectedRecord(id){if(!records.length){toast("Load and analyse sequences first.");return null}return records[Math.max(0,Math.min(records.length-1,Number($(id).value)||0))]}
+function cleanSequence(s,stripGaps){let out=s.toUpperCase().replace(/\s/g,"");if(stripGaps)out=out.replace(/[-.]/g,"");return out}
+function validForTransform(s){return [...new Set(s.match(/[^ACGTURYKMSWBDHVN]/g)||[])];}
+function complement(s){return [...s].map(b=>COMP[b]||"?").join("")}
+function transform(s,mode){if(mode==="rev")return [...s].reverse().join("");if(mode==="comp")return complement(s);if(mode==="rc")return complement(s).split("").reverse().join("");return s}
+$("runTransform").addEventListener("click",()=>{if(!records.length)return toast("Load and analyse sequences first.");const scope=$("transformScope").value,selected=selectedRecord("transformSelect"),arr=scope==="all"?records:[selected];const out=[];for(const r of arr){let s=cleanSequence(r.sequence,$("stripGaps").checked);const invalid=validForTransform(s);if(invalid.length){toast(`Cannot transform ${r.id}: invalid symbol(s) ${invalid.join(" ")}`);return}if($("toRna").checked&&$("toDna").checked){toast("Choose either DNA → RNA or RNA → DNA, not both.");return}if($("toDna").checked)s=s.replace(/U/g,"T");s=transform(s,$("transformMode").value);if($("toRna").checked)s=s.replace(/T/g,"U");if(!$("upperCase").checked)s=s.toLowerCase();out.push(scope==="all"?`>${r.header}\n${s.match(/.{1,70}/g)?.join("\n")||""}`:s)}lastTransform=out.join("\n");$("transformOutput").textContent=lastTransform;toast("Transformation complete.")});
+$("copyTransform").addEventListener("click",()=>copy(lastTransform));
+function getDnaForTranslation(r){let s=cleanSequence(r.sequence,true).replace(/U/g,"T");if(validForTransform(s).length)throw Error("Translation requires IUPAC nucleotide symbols only; invalid characters were found.");return s}
+function translate(s){let aa="",codons=[];for(let i=0;i+2<s.length;i+=3){const codon=s.slice(i,i+3),protein=CODE[codon]||"X";codons.push(codon);aa+=protein}return {aa,codons}}
+$("runTranslation").addEventListener("click",()=>{try{const r=selectedRecord("translateSelect");if(!r)return;let s=getDnaForTranslation(r);const frame=Number($("frameSelect").value);if(frame<0)s=complement(s).split("").reverse().join("");s=s.slice(Math.abs(frame)-1);const tr=translate(s);lastProtein=tr.aa;lastCodons=tr.codons.join(" ");$("proteinOutput").textContent=tr.aa.match(/.{1,60}/g)?.join("\n")||"(No complete codons)";$("codonOutput").textContent=tr.codons.map((c,i)=>`${String(i*3+Math.abs(frame)).padStart(6," ")}  ${c}  ${CODE[c]||"X"}${c==="ATG"?"  [START]":CODE[c]==="*"?"  [STOP]":""}`).join("\n")||"(No complete codons)";const counts={};for(const a of tr.aa)counts[a]=(counts[a]||0)+1;$("aaSummary").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`<span class="metric-chip">${a==="*"?"STOP":a}: ${n}</span>`).join("");$("translationMeta").innerHTML=`<span class="metric-chip">Frame ${frame>0?"+"+frame:frame}</span><span class="metric-chip">${tr.codons.length} codons</span><span class="metric-chip">${tr.aa.length} amino-acid symbols</span><span class="metric-chip">${(tr.aa.match(/\*/g)||[]).length} stop codons</span><span class="metric-chip">${(tr.aa.match(/M/g)||[]).length} methionine (M)</span>`;toast("Translation completed.")}catch(e){toast(e.message)}});
+$("copyProtein").addEventListener("click",()=>copy(lastProtein));$("copyCodons").addEventListener("click",()=>copy(lastCodons));
+function reverseComp(s){return [...s].reverse().map(b=>COMP[b]||"?").join("")}
+function patternMatches(pattern,sequence,mode){if(mode==="exact")return pattern===sequence;const p=IUPAC[pattern]||"",s=IUPAC[sequence]||"";if(!p||!s)return false;return [...p].some(x=>s.includes(x))}
+function motifHit(pattern,seq,start,mode){for(let j=0;j<pattern.length;j++)if(!patternMatches(pattern[j],seq[start+j],mode))return false;return true}
+$("runMotif").addEventListener("click",()=>{try{if(!records.length)return toast("Load and analyse sequences first.");let motif=$("motifInput").value.toUpperCase().replace(/\s/g,"");if(!motif)return toast("Enter a motif to search.");if([...motif].some(b=>!(b in IUPAC)))return toast("Motif contains symbols outside the nucleotide IUPAC alphabet.");const mode=$("motifMode").value,scope=$("motifScope").value,arr=scope==="one"?[selectedRecord("transformSelect")]:records;if(!arr[0])return;const patterns=[{p:motif,strand:"+"}];if($("motifReverse").checked){const rc=reverseComp(motif);if(rc!==motif)patterns.push({p:rc,strand:"−"})}let total=0,blocks=[];for(const r of arr){const seq=cleanSequence(r.sequence,true);const hits=[];for(const pat of patterns){for(let i=0;i<=seq.length-pat.p.length;i++){if(motifHit(pat.p,seq,i,mode)){hits.push({start:i+1,end:i+pat.p.length,strand:pat.strand,matched:seq.slice(i,i+pat.p.length)});if(!$("overlapMatches").checked)i+=pat.p.length-1}}}if(hits.length){total+=hits.length;blocks.push(`<div class="panel" style="margin-top:10px"><div class="between"><strong>${esc(r.id)}</strong><span class="badge pass">${hits.length} match(es)</span></div><div class="table-wrap" style="margin-top:10px"><table style="min-width:450px"><thead><tr><th>Start (1-based)</th><th>End</th><th>Strand</th><th>Matched sequence</th></tr></thead><tbody>${hits.map(h=>`<tr><td>${h.start}</td><td>${h.end}</td><td>${h.strand}</td><td class="mono">${h.matched}</td></tr>`).join("")}</tbody></table></div></div>`)}}
+ lastMotifText=`GENESIEN motif search\nMotif: ${motif}\nMode: ${mode}\nTotal matches: ${total}\n`+blocks.map(b=>b.replace(/<[^>]*>/g," ")).join("\n");$("motifSummary").innerHTML=`<span class="metric-chip">Motif: ${esc(motif)}</span><span class="metric-chip">${total} total match(es)</span><span class="metric-chip">${patterns.length} strand pattern(s)</span>`;$("motifResults").innerHTML=blocks.join("")||'<div class="empty">No matches found in the selected sequences.</div>';toast(`Motif search complete: ${total} match(es).`)}catch(e){toast("Search error: "+e.message)}});
+$("copyMotif").addEventListener("click",()=>copy(lastMotifText));
+function reportText(){return `GENESIEN ${$("reportType").value}\n\nTitle: ${$("reportTitle").value.trim()||"(not supplied)"}\nContact: ${$("reportEmail").value.trim()||"(not supplied)"}\n\nDetails:\n${$("reportBody").value.trim()||"(Please add details.)"}\n\nEnvironment:\n- Browser: ${navigator.userAgent}\n- Date: ${new Date().toISOString()}\n- Sequence content: Not included`;}
+$("copyReport").addEventListener("click",()=>copy(reportText()));
+$("emailReport").addEventListener("click",()=>{const subject=encodeURIComponent("GENESIEN — "+$("reportType").value+": "+$("reportTitle").value.trim());const body=encodeURIComponent(reportText());window.location.href="mailto:genesien.community@gmail.com?subject="+subject+"&body="+body;toast("Opening your email application…")});
+let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(results.length){drawLength();drawGc()}},120)});
+$("charCount").textContent="0";
+console.info("GENESIEN Bioinformatics Workbench initialised.");
+})();
+</script>
+</body>
+</html>
